@@ -40,7 +40,26 @@ public class ResourceServerConfig {
 	}
 
 	@Bean
-	@Order(3)
+	@Order(2)
+	SecurityFilterChain swaggerSecurityFilterChain(HttpSecurity http) throws Exception {
+		http
+				.securityMatcher(
+						"/v3/api-docs/**",
+						"/swagger-ui/**",
+						"/swagger-ui/index.html",
+						"/swagger-resources/**",
+						"/webjars/**",
+						"/configuration/**"
+				)
+				.authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+				.csrf(csrf -> csrf.disable());
+		return http.build();
+	}
+
+
+
+	@Bean
+	@Order(4)
 	SecurityFilterChain rsSecurityFilterChain(HttpSecurity http) throws Exception {
 		http.csrf(csrf -> csrf.disable());
 		http.authorizeHttpRequests((authorize) -> authorize.anyRequest().permitAll());
