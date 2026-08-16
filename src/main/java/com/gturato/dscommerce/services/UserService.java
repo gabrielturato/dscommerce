@@ -46,7 +46,7 @@ public class UserService implements UserDetailsService {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             Jwt jwtPrincipal = (Jwt) authentication.getPrincipal();
-            String username = jwtPrincipal.getClaim("username");
+            String username = jwtPrincipal.getClaim("email");
             return repository.findByEmail(username).get();
         }
         catch (Exception e) {
