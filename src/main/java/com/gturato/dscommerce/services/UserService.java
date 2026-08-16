@@ -46,8 +46,9 @@ public class UserService implements UserDetailsService {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             Jwt jwtPrincipal = (Jwt) authentication.getPrincipal();
-            String username = jwtPrincipal.getClaim("email");
-            return repository.findByEmail(username).get();
+            String email = jwtPrincipal.getClaim("email");
+            return repository.findByEmail(email)
+                    .orElseThrow(() -> new UsernameNotFoundException("Invalid user"));
         }
         catch (Exception e) {
             throw new UsernameNotFoundException("Invalid user");
